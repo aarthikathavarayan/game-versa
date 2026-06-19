@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GameVerse 🎮</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ══════════════ SCREEN 1: HOME ══════════════ -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg-glow"></div>
+    <div class="home-content">
+      <div class="logo-wrap">
+        <span class="logo-icon">🎮</span>
+        <h1 class="logo-title">GameVerse</h1>
+        <p class="logo-sub">7 Epic Levels Await You</p>
+      </div>
+
+      <div class="name-card">
+        <label for="player-name">Enter Your Name</label>
+        <input type="text" id="player-name" placeholder="Hero's name..." maxlength="20" autocomplete="off"/>
+      </div>
+
+      <div class="star-display">
+        <span class="star-icon">⭐</span>
+        <span id="home-star-count">0</span>
+        <span class="star-label">Stars Collected</span>
+      </div>
+
+      <button class="btn-primary" id="btn-start">🚀 Start Adventure</button>
+      <button class="btn-secondary" id="btn-trophies">🏆 Trophy Room</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ SCREEN 2: LEVEL MAP ══════════════ -->
+  <div id="screen-levels" class="screen">
+    <header class="level-header">
+      <button class="btn-back" id="back-to-home">⬅</button>
+      <div class="header-info">
+        <span id="header-player-name">Hero</span>
+        <span class="header-stars">⭐ <span id="header-star-count">0</span></span>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-text">0 / 7</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Level Cards -->
+    <div class="levels-grid">
+
+      <div class="level-card" id="level-card-1" data-level="1">
+        <div class="level-num">1</div>
+        <div class="level-icon">🧠</div>
+        <div class="level-name">Memory Match</div>
+        <div class="level-stars">
+          <span class="star" id="l1s1">☆</span>
+          <span class="star" id="l1s2">☆</span>
+          <span class="star" id="l1s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-1">PLAY</div>
+      </div>
+
+      <div class="level-card locked" id="level-card-2" data-level="2">
+        <div class="level-num">2</div>
+        <div class="level-icon">✊</div>
+        <div class="level-name">Rock Paper Scissors</div>
+        <div class="level-stars">
+          <span class="star" id="l2s1">☆</span>
+          <span class="star" id="l2s2">☆</span>
+          <span class="star" id="l2s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-2">🔒</div>
+      </div>
+
+      <div class="level-card locked" id="level-card-3" data-level="3">
+        <div class="level-num">3</div>
+        <div class="level-icon">❌⭕</div>
+        <div class="level-name">Tic Tac Toe</div>
+        <div class="level-stars">
+          <span class="star" id="l3s1">☆</span>
+          <span class="star" id="l3s2">☆</span>
+          <span class="star" id="l3s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-3">🔒</div>
+      </div>
+
+      <div class="level-card locked" id="level-card-4" data-level="4">
+        <div class="level-num">4</div>
+        <div class="level-icon">⚡</div>
+        <div class="level-name">Reaction Time</div>
+        <div class="level-stars">
+          <span class="star" id="l4s1">☆</span>
+          <span class="star" id="l4s2">☆</span>
+          <span class="star" id="l4s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-4">🔒</div>
+      </div>
+
+      <div class="level-card locked" id="level-card-5" data-level="5">
+        <div class="level-num">5</div>
+        <div class="level-icon">🎨</div>
+        <div class="level-name">Color Match</div>
+        <div class="level-stars">
+          <span class="star" id="l5s1">☆</span>
+          <span class="star" id="l5s2">☆</span>
+          <span class="star" id="l5s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-5">🔒</div>
+      </div>
+
+      <div class="level-card locked" id="level-card-6" data-level="6">
+        <div class="level-num">6</div>
+        <div class="level-icon">➕</div>
+        <div class="level-name">Math Quiz</div>
+        <div class="level-stars">
+          <span class="star" id="l6s1">☆</span>
+          <span class="star" id="l6s2">☆</span>
+          <span class="star" id="l6s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-6">🔒</div>
+      </div>
+
+      <div class="level-card locked boss" id="level-card-7" data-level="7">
+        <div class="level-num">7</div>
+        <div class="level-icon">👾</div>
+        <div class="level-name">FINAL BOSS</div>
+        <div class="level-stars">
+          <span class="star" id="l7s1">☆</span>
+          <span class="star" id="l7s2">☆</span>
+          <span class="star" id="l7s3">☆</span>
+        </div>
+        <div class="level-status" id="lstat-7">🔒</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ SCREEN 3: GAME AREA ══════════════ -->
+  <div id="screen-game" class="screen">
+    <header class="game-header">
+      <button class="btn-back" id="back-to-levels">⬅</button>
+      <div class="game-title-wrap">
+        <span id="game-level-icon">🧠</span>
+        <span id="game-level-title">Memory Match</span>
+      </div>
+      <div class="game-stats">
+        <span>⭐ <span id="game-stars">0</span></span>
+      </div>
+    </header>
+
+    <!-- Game Timer & Score Bar -->
+    <div class="game-info-bar">
+      <div class="info-item">⏱ <span id="game-timer">60</span>s</div>
+      <div class="info-item">Score: <span id="game-score">0</span></div>
+      <div class="info-item">Lives: <span id="game-lives">❤️❤️❤️</span></div>
+    </div>
+
+    <!-- ── GAME 1: Memory Match ── -->
+    <div class="game-board" id="game-memory">
+      <p class="game-instruction">Find all matching pairs! 🃏</p>
+      <div class="memory-grid" id="memory-grid"></div>
+    </div>
+
+    <!-- ── GAME 2: Rock Paper Scissors ── -->
+    <div class="game-board hidden" id="game-rps">
+      <p class="game-instruction">First to 3 wins! ✊✋✌️</p>
+      <div class="rps-score-board">
+        <div class="rps-score-box">
+          <span class="rps-score-label">You</span>
+          <span class="rps-score-num" id="rps-player-score">0</span>
+        </div>
+        <div class="rps-vs">VS</div>
+        <div class="rps-score-box">
+          <span class="rps-score-label">CPU</span>
+          <span class="rps-score-num" id="rps-cpu-score">0</span>
+        </div>
+      </div>
+      <div class="rps-arena">
+        <div class="rps-hand" id="rps-player-hand">✊</div>
+        <div class="rps-hand cpu" id="rps-cpu-hand">✊</div>
+      </div>
+      <div class="rps-result" id="rps-result">Choose your move!</div>
+      <div class="rps-choices">
+        <button class="rps-btn" data-move="rock">✊<span>Rock</span></button>
+        <button class="rps-btn" data-move="paper">✋<span>Paper</span></button>
+        <button class="rps-btn" data-move="scissors">✌️<span>Scissors</span></button>
+      </div>
+    </div>
+
+    <!-- ── GAME 3: Tic Tac Toe ── -->
+    <div class="game-board hidden" id="game-ttt">
+      <p class="game-instruction">Beat the computer! ❌⭕</p>
+      <div class="ttt-status" id="ttt-status">Your turn (X)</div>
+      <div class="ttt-grid" id="ttt-grid">
+        <div class="ttt-cell" data-index="0"></div>
+        <div class="ttt-cell" data-index="1"></div>
+        <div class="ttt-cell" data-index="2"></div>
+        <div class="ttt-cell" data-index="3"></div>
+        <div class="ttt-cell" data-index="4"></div>
+        <div class="ttt-cell" data-index="5"></div>
+        <div class="ttt-cell" data-index="6"></div>
+        <div class="ttt-cell" data-index="7"></div>
+        <div class="ttt-cell" data-index="8"></div>
+      </div>
+      <button class="btn-secondary" id="ttt-restart">🔄 New Round</button>
+    </div>
+
+    <!-- ── GAME 4: Reaction Time ── -->
+    <div class="game-board hidden" id="game-reaction">
+      <p class="game-instruction">Tap GREEN as fast as you can! ⚡</p>
+      <div class="reaction-round">Round <span id="reaction-round">1</span> / 5</div>
+      <div class="reaction-box" id="reaction-box">
+        <div class="reaction-inner" id="reaction-inner">
+          <span id="reaction-label">Get Ready...</span>
+        </div>
+      </div>
+      <div class="reaction-stats">
+        <div class="reaction-stat">Last: <span id="reaction-last">—</span> ms</div>
+        <div class="reaction-stat">Avg: <span id="reaction-avg">—</span> ms</div>
+      </div>
+    </div>
+
+    <!-- ── GAME 5: Color Match ── -->
+    <div class="game-board hidden" id="game-color">
+      <p class="game-instruction">Match the color name! 🎨</p>
+      <div class="color-display" id="color-display"></div>
+      <div class="color-word" id="color-word"></div>
+      <div class="color-choices" id="color-choices"></div>
+      <div class="color-feedback" id="color-feedback"></div>
+    </div>
+
+    <!-- ── GAME 6: Math Quiz ── -->
+    <div class="game-board hidden" id="game-math">
+      <p class="game-instruction">Solve quickly! ➕</p>
+      <div class="math-question" id="math-question"></div>
+      <div class="math-choices" id="math-choices"></div>
+      <div class="math-feedback" id="math-feedback"></div>
+      <div class="math-progress">Question <span id="math-current">1</span> / <span id="math-total">10</span></div>
+    </div>
+
+    <!-- ── GAME 7: Final Boss Quiz ── -->
+    <div class="game-board hidden" id="game-boss">
+      <p class="game-instruction">👾 FINAL BOSS — All skills tested!</p>
+      <div class="boss-health-wrap">
+        <span>Boss HP:</span>
+        <div class="boss-health-bar">
+          <div class="boss-health-fill" id="boss-hp-fill"></div>
+        </div>
+      </div>
+      <div class="boss-question" id="boss-question"></div>
+      <div class="boss-choices" id="boss-choices"></div>
+      <div class="boss-feedback" id="boss-feedback"></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════ SCREEN 4: WIN / LEVEL COMPLETE ══════════════ -->
+  <div id="screen-win" class="screen">
+    <div class="win-content">
+      <div class="win-emoji" id="win-emoji">🎉</div>
+      <h2 class="win-title" id="win-title">Level Complete!</h2>
+      <p class="win-subtitle" id="win-subtitle">Amazing job, Hero!</p>
+
+      <div class="win-stars-row" id="win-stars-row">
+        <span class="win-star animate" id="ws1">⭐</span>
+        <span class="win-star animate" id="ws2">⭐</span>
+        <span class="win-star animate" id="ws3">⭐</span>
+      </div>
+
+      <div class="win-score-card">
+        <div class="score-row"><span>Score</span><span id="win-score">0</span></div>
+        <div class="score-row"><span>Stars Earned</span><span id="win-earned">3 ⭐</span></div>
+        <div class="score-row"><span>Total Stars</span><span id="win-total">0 ⭐</span></div>
+      </div>
+
+      <div class="win-buttons">
+        <button class="btn-primary" id="btn-next-level">▶ Next Level</button>
+        <button class="btn-secondary" id="btn-win-home">🏠 Home</button>
+      </div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <!-- ══════════════ SCREEN 5: TROPHY ROOM ══════════════ -->
+  <div id="screen-trophy" class="screen">
+    <header class="trophy-header">
+      <button class="btn-back" id="back-from-trophy">⬅</button>
+      <h2>🏆 Trophy Room</h2>
+    </header>
+
+    <div class="trophy-player-info">
+      <div class="trophy-avatar">🦸</div>
+      <div class="trophy-player-name" id="trophy-player-name">Hero</div>
+      <div class="trophy-star-total">⭐ <span id="trophy-total-stars">0</span> Total Stars</div>
+    </div>
+
+    <div class="trophies-grid">
+
+      <div class="trophy-item" id="trophy-1">
+        <div class="trophy-icon">🥉</div>
+        <div class="trophy-label">First Win</div>
+        <div class="trophy-desc">Complete Level 1</div>
+        <div class="trophy-lock" id="tlock-1">🔒</div>
+      </div>
+
+      <div class="trophy-item" id="trophy-2">
+        <div class="trophy-icon">✊</div>
+        <div class="trophy-label">Rock Star</div>
+        <div class="trophy-desc">Complete Level 2</div>
+        <div class="trophy-lock" id="tlock-2">🔒</div>
+      </div>
+
+      <div class="trophy-item" id="trophy-3">
+        <div class="trophy-icon">♟️</div>
+        <div class="trophy-label">Strategist</div>
+        <div class="trophy-desc">Complete Level 3</div>
+        <div class="trophy-lock" id="tlock-3">🔒</div>
+      </div>
+
+      <div class="trophy-item" id="trophy-4">
+        <div class="trophy-icon">⚡</div>
+        <div class="trophy-label">Lightning Fast</div>
+        <div class="trophy-desc">Complete Level 4</div>
+        <div class="trophy-lock" id="tlock-4">🔒</div>
+      </div>
+
+      <div class="trophy-item" id="trophy-5">
+        <div class="trophy-icon">🌈</div>
+        <div class="trophy-label">Color Master</div>
+        <div class="trophy-desc">Complete Level 5</div>
+        <div class="trophy-lock" id="tlock-5">🔒</div>
+      </div>
+
+      <div class="trophy-item" id="trophy-6">
+        <div class="trophy-icon">🧮</div>
+        <div class="trophy-label">Math Genius</div>
+        <div class="trophy-desc">Complete Level 6</div>
+        <div class="trophy-lock" id="tlock-6">🔒</div>
+      </div>
+
+      <div class="trophy-item gold" id="trophy-7">
+        <div class="trophy-icon">👑</div>
+        <div class="trophy-label">CHAMPION</div>
+        <div class="trophy-desc">Beat the Final Boss!</div>
+        <div class="trophy-lock" id="tlock-7">🔒</div>
+      </div>
+
+    </div>
+
+    <!-- Certificate (shown after all 7 levels done) -->
+    <div class="certificate hidden" id="certificate">
+      <div class="cert-inner">
+        <div class="cert-badge">🏆</div>
+        <h3>Certificate of Champion</h3>
+        <p>This certifies that</p>
+        <div class="cert-name" id="cert-name">Hero</div>
+        <p>has conquered all 7 levels of <strong>GameVerse</strong></p>
+        <div class="cert-stars">⭐⭐⭐⭐⭐⭐⭐</div>
+        <button class="btn-primary" id="btn-save-cert">💾 Save Certificate</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
